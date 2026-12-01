@@ -1,0 +1,1 @@
+{"description":"Solana narrative rotation tracker: which Solana sectors are gaining or losing market share week on week, from live CoinGecko and GeckoTerminal data.","engines":{"node":">=20"},"license":"MIT","main":"main.js","name":"solana-narrative-rotation","scripts":{"start":"node main.js","test":"node main.js --no-cache"},"type":"module","version":"1.0.0"}
