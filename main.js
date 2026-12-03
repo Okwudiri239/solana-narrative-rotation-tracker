@@ -10,7 +10,9 @@
 //   node main.js --json          also write rotation.json (the raw numbers)
 //   node main.js --help          show usage
 //
-// No API key, no wallet, no signing, no trading. Read-only public endpoints.
+// No wallet, no signing, no trading. Read-only public endpoints.
+// CoinGecko uses the Pro API when CG_API_KEY is set (a local .env file in
+// the project root, or the environment) and the free public API otherwise.
 
 import fs from 'node:fs';
 import path from 'node:path';
@@ -33,7 +35,8 @@ Usage:
   node main.js [--out <dir>] [--no-cache] [--json] [--help]
 
 Builds dashboard.html and note.md from live CoinGecko + GeckoTerminal data.
-No API key, no wallet, no signing. Read-only.`);
+CoinGecko uses the Pro API when CG_API_KEY is set, the free API otherwise.
+No wallet, no signing. Read-only.`);
 }
 
 function parseArgs(argv) {
@@ -63,7 +66,7 @@ async function main() {
   const outDir = path.join(process.cwd(), args.dir);
   fs.mkdirSync(outDir, { recursive: true });
   const generatedAt = new Date().toISOString();
-  console.log(`Solana Narrative Rotation — building from live data (${generatedAt})`);
+  console.log(`Solana Narrative Rotation — building from live data (${generatedAt}) — CoinGecko ${cg.apiTier} API`);
 
   // --- Fetch ---------------------------------------------------------------
   console.log('Fetching CoinGecko global market context…');

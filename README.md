@@ -27,7 +27,7 @@ Node 20 or newer. **Zero dependencies** — it uses the built-in `fetch`. Open `
 
 ## What CoinGecko does in this project
 
-All market data comes from the CoinGecko free public API (no key):
+All market data comes from the CoinGecko API — the Pro API when `CG_API_KEY` is set (a local `.env` file, never committed, or the environment), otherwise the free public API:
 
 - `/coins/categories` — the theme categories and their market caps.
 - `/coins/markets?category=…` — the top coins in the Solana ecosystem and in each theme, with market caps and 7-day / 24-hour price changes.
@@ -52,7 +52,7 @@ Responses are cached on disk for 10 minutes (`.cache/`, ignored by git) and requ
 ```
 main.js                 entrypoint: fetch -> compute -> render
 src/http.js             cached fetch with retry/backoff and polite spacing
-src/coingecko.js        CoinGecko free API client (no key)
+src/coingecko.js        CoinGecko API client (Pro when CG_API_KEY is set, free otherwise)
 src/geckoterminal.js    GeckoTerminal free API client (no key)
 src/rotation.js         sector assignment, share math, takeaway generator
 src/render.js           HTML dashboard + Markdown note renderers

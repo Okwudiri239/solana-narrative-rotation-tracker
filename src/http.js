@@ -60,7 +60,7 @@ async function politeGap(gapMs) {
  * - On HTTP 429 honours Retry-After, then retries with exponential backoff.
  * - Throws after the retries are exhausted; the caller decides how to degrade.
  */
-export async function fetchJSON(url, { cacheKey = null, ttlMs = DEFAULT_TTL_MS, gapMs = DEFAULT_GAP_MS, retries = 4 } = {}) {
+export async function fetchJSON(url, { cacheKey = null, ttlMs = DEFAULT_TTL_MS, gapMs = DEFAULT_GAP_MS, retries = 4, headers = {} } = {}) {
   if (cacheKey) {
     const hit = readCache(cacheKey, ttlMs);
     if (hit !== null) return { data: hit, fromCache: true };
@@ -71,7 +71,7 @@ export async function fetchJSON(url, { cacheKey = null, ttlMs = DEFAULT_TTL_MS, 
     await politeGap(gapMs);
     try {
       const res = await fetch(url, {
-        headers: { Accept: 'application/json', 'User-Agent': 'solana-narrative-rotation/1.0 (hackathon demo)' },
+        headers: { Accept: 'application/json', 'User-Agent': 'solana-narrative-rotation/1.0 (hackathon demo)', ...headers },
       });
       if (res.status === 429) {
         const retryAfter = Number(res.headers.get('retry-after') || 0);
